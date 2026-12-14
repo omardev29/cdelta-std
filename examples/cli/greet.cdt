@@ -1,0 +1,10 @@
+import std.cli
+
+func _app(name: str, loud: bool = false) -> void:
+	if loud:
+		println("HELLO, {name}!")
+	else:
+		println("Hello, {name}")
+
+func main() -> int:
+	return cli.run()

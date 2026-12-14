@@ -1,0 +1,10 @@
+import std.schedule
+
+// Test for work without blocking, then wait for the shorter timer.
+func main() -> void:
+	auto hourly = schedule.every(3600)?
+	auto quick = schedule.every(0.001)?
+	if not schedule.pending(hourly):
+		println("No hourly work yet")
+	schedule.wait(quick)
+	println("Quick job ready")

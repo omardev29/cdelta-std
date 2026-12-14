@@ -1,0 +1,40 @@
+name: Linux tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    container: rust:1.100.1-bookworm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: cargo test --frozen
+  examples:
+    runs-on: ubuntu-latest
+    container: rust:1.100.1-bookworm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: omardev29/cdt
+          ref: bbc8cca8c1ec310b8331b282677922502383b573
+          path: compiler
+          persist-credentials: false
+      - name: Build cdt
+        working-directory: compiler
+        run: cargo build --frozen --release
+      - name: Compile and run standard library examples
+        env:
+          CDT_EXAMPLE_COMPILER: ${{ github.workspace }}/compiler/target/release/cdt
+        run: cargo test --frozen --test examples -- --include-ignored --test-threads=2

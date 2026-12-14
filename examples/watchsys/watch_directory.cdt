@@ -1,0 +1,9 @@
+import std.fs
+import std.watchsys
+
+// Pass true to include descendants.
+func main() -> void:
+	auto watcher = watchsys.watch(".", true)?
+	fs.write_text("cdt-example-watch.txt", "updated")?
+	for event: WatchEvent in watchsys.poll(watcher)?:
+		println(watchsys.kind(event))

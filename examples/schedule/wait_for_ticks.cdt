@@ -1,0 +1,9 @@
+import std.schedule
+
+func main() -> void:
+	auto timer = schedule.every(0.001)?
+	var ticks: int = 3
+	while ticks > 0:
+		schedule.wait(timer)
+		println(ticks)
+		ticks -= 1

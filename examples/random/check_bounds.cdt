@@ -1,0 +1,8 @@
+import std.random
+
+func main() -> void:
+	match random.try_random(0.0 / 0.0):
+		case Ok(_):
+			println("Random value available")
+		case Err(error: RandomError):
+			println("Bounds must be finite")

@@ -1,0 +1,8 @@
+import std.cli
+
+// The scale and units have defaults, so the caller supplies them as options.
+func _app(value: int, scale: int = 2, units: str = "px") -> void:
+	println("{value * scale} {units}")
+
+func main() -> int:
+	return cli.run()

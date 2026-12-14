@@ -1,0 +1,8 @@
+import std.schedule
+
+func main() -> void:
+	match schedule.every(0):
+		case Ok(_):
+			println("Timer ready")
+		case Err(error: ScheduleError):
+			println("Set a positive interval")

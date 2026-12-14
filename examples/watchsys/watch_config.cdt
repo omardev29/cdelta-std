@@ -1,0 +1,9 @@
+import std.fs
+import std.watchsys
+
+// Start watching before the file appears, then inspect one snapshot.
+func main() -> void:
+	auto watcher = watchsys.watch("cdt-example-watch.toml")?
+	fs.write_text("cdt-example-watch.toml", "enabled = true")?
+	for event: WatchEvent in watchsys.poll(watcher)?:
+		println(watchsys.kind(event))

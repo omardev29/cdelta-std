@@ -1,0 +1,8 @@
+import std.text
+
+func main() -> void:
+	match text.find("notes.txt", "/"):
+		case Some(index: int):
+			println(index)
+		case None:
+			println("No directory component")
