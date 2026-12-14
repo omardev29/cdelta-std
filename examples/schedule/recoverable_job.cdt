@@ -1,0 +1,11 @@
+import std.schedule
+
+// Pass a state path to recover one missed run on restart.
+func main() -> void:
+	auto jobs = schedule.planner("cdt-example-jobs.state")?
+	schedule.add_interval(jobs, "refresh", 1)?
+	match schedule.next(jobs)?:
+		case Some(id: String):
+			println("Ready: {id}")
+		case None:
+			println("No jobs")

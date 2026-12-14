@@ -1,0 +1,31 @@
+import std.cli
+
+enum Format:
+	Short
+	Full
+
+func list(format: Format, tag: Array[String], limit: Option[int], count: int = 1) -> void:
+	match format:
+		case Format.Short:
+			println("Short report")
+		case Format.Full:
+			println("Full report")
+	for item: str in tag:
+		println(item)
+	match limit:
+		case Some(value: int):
+			println("Limit: {value}")
+		case None:
+			println("No limit")
+	println("Count: {count}")
+
+func version() -> void:
+	println("1.0")
+
+func _app() -> void:
+	cli.command("list", list, "List reports")
+	cli.command("version", version, "Show the application version")
+	cli.option("list", "count", "n", "Number of reports to list")
+
+func main() -> int:
+	return cli.run()

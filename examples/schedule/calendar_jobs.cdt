@@ -1,0 +1,10 @@
+import std.schedule
+
+// Register a repeating local-time job and a one-shot UTC job.
+func main() -> void:
+	auto jobs = schedule.planner()?
+	schedule.add_cron(jobs, "weekday-report", "0 9 * * 1-5", "Europe/Madrid")?
+	auto release = schedule.timestamp("2099-01-03T08:30:00Z")?
+	schedule.add_once(jobs, "release", release)?
+	println("Calendar jobs registered")
+	println(schedule.tz_version())

@@ -4,14 +4,14 @@ Each file is a standalone C∆ program. Use a compiler that implements the demon
 
 | Module | Examples |
 | --- | --- |
-| [CLI](cli/) | Typed positional arguments, defaults, long options, and switches |
+| [CLI](cli/) | Typed arguments, short aliases, subcommands, and a configuration file |
 | [Collections](collections/) | Growing arrays, popping values, ordered dictionaries, and lookups |
 | [Console](console/) | Typed input, validation, and separate output streams |
 | [Files](files/) | Text and bytes, native paths, bounded reads, appends, and errors |
 | [Math](math/) | Checked arithmetic, rounding, numeric bounds, and square roots |
 | [Random](random/) | Integer and float intervals, seeded generators, and invalid bounds |
 | [Range](range/) | Reverse iteration and lazy slices |
-| [Schedule](schedule/) | Waiting for ticks, checking pending work, and checking intervals |
+| [Schedule](schedule/) | Waiting for ticks, cron rules, one-shot jobs, and persistent state |
 | [Text](text/) | UTF-8 lengths, parsing, trimming, splitting, and searching |
 | [Time](time/) | Clocks, sleep, and elapsed time |
 | [Watchsys](watchsys/) | Watching a file or a directory and inspecting changes |
@@ -23,6 +23,8 @@ cdt --release examples/console/console_input.cdt -o ask
 printf 'Ada\n2027\n' | ./ask
 cdt --release examples/cli/options.cdt -o scale
 ./scale 3 --scale=5 --units cm
+cdt --release examples/cli/subcommands.cdt -o reports
+./reports list Full --config examples/cli/report.conf
 ```
 
 Examples that write files use `cdt-example-` filenames. Run those executables in a scratch directory. Add `-R -verbose-rust` to inspect the generated Rust.

@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: omardev29/cdt
-          ref: bbc8cca8c1ec310b8331b282677922502383b573
+          ref: 9b8e38477a32fb22afa7dbd1ad0f6b9445a43fb8
           path: compiler
           persist-credentials: false
       - name: Build cdt
