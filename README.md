@@ -18,3 +18,18 @@ cargo test --frozen
 The hosted `thread` feature supports owned native thread handles. A
 handle waits for its worker when dropped. The separate `task` feature
 provides a single-threaded executor for C∆ coroutines.
+
+## Library conformance
+
+The contract suite tests standard-library operations and their boundary
+conditions directly in Rust. Runnable C∆ samples also exercise library
+calls through the public compiler interface. The compiler repository
+owns language conformance, including syntax, typing, control flow and
+code generation. Library calls can serve as fixtures in those tests.
+
+Linux CI distributes exact test names across 20 non-overlapping shards.
+Set `CDT_TEST_SEED` to a decimal integer to replay generated data.
+
+```sh
+cargo test --frozen --lib --test contracts
+```

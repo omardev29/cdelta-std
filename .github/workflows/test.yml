@@ -8,19 +8,16 @@ permissions:
   contents: read
 
 jobs:
-  library:
-    runs-on: ubuntu-latest
-    container: rust:1.100.1-bookworm
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - run: cargo test --frozen
-  examples:
+  contracts:
+    name: Linux shard ${{ matrix.shard }}/20
     runs-on: ubuntu-latest
     container: rust:1.100.1-bookworm
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,13 +25,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: omardev29/cdt
-          ref: 9b8e38477a32fb22afa7dbd1ad0f6b9445a43fb8
+          ref: ac04c7c9fa3125ca231e8490db486d45f138c5fa
           path: compiler
           persist-credentials: false
-      - name: Build cdt
+      - name: Build cdt for the API examples
         working-directory: compiler
         run: cargo build --frozen --release
-      - name: Compile and run standard library examples
+      - name: Run assigned library tests
         env:
           CDT_EXAMPLE_COMPILER: ${{ github.workspace }}/compiler/target/release/cdt
-        run: cargo test --frozen --test examples -- --include-ignored --test-threads=2
+        run: bash .github/scripts/test-shard.sh "${{ matrix.shard }}"
