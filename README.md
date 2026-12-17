@@ -14,3 +14,7 @@ The reference toolchain is Rust 1.100.1 and its bundled Cargo. The manifest decl
 ```sh
 cargo test --frozen
 ```
+
+The hosted `thread` feature supports owned native thread handles. A
+handle waits for its worker when dropped. The separate `task` feature
+provides a single-threaded executor for C∆ coroutines.
